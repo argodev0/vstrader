@@ -1,0 +1,240 @@
+2026-01-24 23:53:28 +00:00: (node:75611) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-24 23:53:28 +00:00: (node:75632) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-24 23:53:28 +00:00: (node:75618) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-24 23:53:28 +00:00: (node:75625) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:07:15 +00:00: (node:81243) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:07:15 +00:00: (node:81229) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:07:15 +00:00: (node:81230) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:07:15 +00:00: (node:81244) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:18 +00:00: (node:88928) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:18 +00:00: (node:88933) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:18 +00:00: (node:88950) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:18 +00:00: (node:88932) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:19 +00:00: (node:89010) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:19 +00:00: (node:89035) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:19 +00:00: (node:89011) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:19 +00:00: (node:89022) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:20 +00:00: (node:89062) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:20 +00:00: (node:89091) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:20 +00:00: (node:89078) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:20 +00:00: (node:89079) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:20 +00:00: (node:89111) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:21 +00:00: (node:89135) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:21 +00:00: (node:89123) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:21 +00:00: (node:89122) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:22 +00:00: (node:89164) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:23 +00:00: (node:89202) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:23 +00:00: (node:89208) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:23 +00:00: (node:89215) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:23 +00:00: (node:89262) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:24 +00:00: (node:89318) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:24 +00:00: (node:89340) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:25 +00:00: (node:89351) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:25 +00:00: (node:89377) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:26 +00:00: (node:89396) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:27 +00:00: (node:89407) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:27 +00:00: (node:89418) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:28 +00:00: (node:89462) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:28 +00:00: (node:89487) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:29 +00:00: (node:89539) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:29 +00:00: (node:89550) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:31 +00:00: (node:89584) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:32 +00:00: (node:89595) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:33 +00:00: (node:89618) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:33 +00:00: (node:89625) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:36 +00:00: (node:89690) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:36 +00:00: (node:89709) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:38 +00:00: (node:89726) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:38 +00:00: (node:89720) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:42 +00:00: (node:89827) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:42 +00:00: (node:89838) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:44 +00:00: (node:89849) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:19:44 +00:00: (node:89856) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:20:01 +00:00: (node:90077) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:20:01 +00:00: (node:90084) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:20:01 +00:00: (node:90118) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:20:02 +00:00: (node:90101) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:25:21 +00:00: (node:93939) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:25:21 +00:00: (node:93940) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:25:21 +00:00: (node:93982) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-01-25 00:25:21 +00:00: (node:93976) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/argo/vstrader/next.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/argo/vstrader/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

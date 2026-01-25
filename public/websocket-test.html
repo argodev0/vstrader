@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Test - Binance Stream</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .container {
+            border: 2px solid #00ff00;
+            padding: 20px;
+            border-radius: 10px;
+            background: #111;
+        }
+        h1 {
+            color: #00ff00;
+            text-align: center;
+            text-shadow: 0 0 10px #00ff00;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .connected {
+            background: #004400;
+            color: #00ff00;
+        }
+        .disconnected {
+            background: #440000;
+            color: #ff0000;
+        }
+        .data {
+            background: #001100;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #00ff00;
+            font-size: 14px;
+        }
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
+        }
+        button {
+            background: #00ff00;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+        }
+        button:hover {
+            background: #00cc00;
+        }
+        .log {
+            background: #000;
+            padding: 10px;
+            border-radius: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        .log-entry {
+            margin: 2px 0;
+            padding: 2px 5px;
+        }
+        .log-error {
+            color: #ff0000;
+        }
+        .log-success {
+            color: #00ff00;
+        }
+        .log-info {
+            color: #00ccff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔌 WebSocket Connection Test</h1>
+        
+        <div id="status" class="status disconnected">
+            Status: Disconnected
+        </div>
+
+        <div>
+            <button onclick="connectWS()">Connect</button>
+            <button onclick="disconnectWS()">Disconnect</button>
+            <button onclick="clearLogs()">Clear Logs</button>
+        </div>
+
+        <div class="data">
+            <div><strong>Symbol:</strong> <span id="symbol">-</span></div>
+            <div><strong>Current Price:</strong> <span id="price" class="price">-</span></div>
+            <div><strong>24h Change:</strong> <span id="change">-</span></div>
+            <div><strong>24h Volume:</strong> <span id="volume">-</span></div>
+            <div><strong>Messages Received:</strong> <span id="msgCount">0</span></div>
+            <div><strong>Connection Time:</strong> <span id="connTime">-</span></div>
+        </div>
+
+        <div class="log" id="log">
+            <div class="log-entry log-info">📋 Logs will appear here...</div>
+        </div>
+    </div>
+
+    <script>
+        let ws = null;
+        let messageCount = 0;
+        let connectTime = null;
+
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            const time = new Date().toLocaleTimeString();
+            entry.textContent = `[${time}] ${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function updateStatus(connected) {
+            const statusDiv = document.getElementById('status');
+            if (connected) {
+                statusDiv.className = 'status connected';
+                statusDiv.textContent = 'Status: Connected ✓';
+            } else {
+                statusDiv.className = 'status disconnected';
+                statusDiv.textContent = 'Status: Disconnected ✗';
+            }
+        }
+
+        function connectWS() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                log('Already connected!', 'info');
+                return;
+            }
+
+            try {
+                log('Connecting to Binance WebSocket...', 'info');
+                const symbol = 'btcusdt';
+                const stream = `${symbol}@ticker`;
+                const url = `wss://stream.binance.com:9443/ws/${stream}`;
+                
+                ws = new WebSocket(url);
+
+                ws.onopen = () => {
+                    connectTime = new Date();
+                    messageCount = 0;
+                    updateStatus(true);
+                    log('✓ WebSocket connected successfully!', 'success');
+                    document.getElementById('connTime').textContent = connectTime.toLocaleTimeString();
+                };
+
+                ws.onmessage = (event) => {
+                    try {
+                        messageCount++;
+                        const data = JSON.parse(event.data);
+                        
+                        document.getElementById('symbol').textContent = data.s || '-';
+                        document.getElementById('price').textContent = parseFloat(data.c || 0).toLocaleString('en-US', {
+                            style: 'currency',
+                            currency: 'USD'
+                        });
+                        
+                        const change = parseFloat(data.P || 0);
+                        const changeElem = document.getElementById('change');
+                        changeElem.textContent = `${change.toFixed(2)}%`;
+                        changeElem.style.color = change >= 0 ? '#00ff00' : '#ff0000';
+                        
+                        document.getElementById('volume').textContent = parseFloat(data.v || 0).toLocaleString();
+                        document.getElementById('msgCount').textContent = messageCount;
+                        
+                        if (messageCount % 10 === 0) {
+                            log(`Received ${messageCount} messages, latest price: $${parseFloat(data.c).toFixed(2)}`, 'info');
+                        }
+                    } catch (e) {
+                        log(`Parse error: ${e.message}`, 'error');
+                    }
+                };
+
+                ws.onclose = (event) => {
+                    updateStatus(false);
+                    log(`WebSocket closed (code: ${event.code}, reason: ${event.reason || 'none'})`, 'info');
+                };
+
+                ws.onerror = (error) => {
+                    log('WebSocket error occurred (check browser console for details)', 'error');
+                    console.error('WebSocket error:', error);
+                };
+
+            } catch (error) {
+                log(`Failed to create WebSocket: ${error.message}`, 'error');
+                updateStatus(false);
+            }
+        }
+
+        function disconnectWS() {
+            if (ws) {
+                log('Disconnecting...', 'info');
+                ws.close();
+                ws = null;
+                updateStatus(false);
+            } else {
+                log('Not connected', 'info');
+            }
+        }
+
+        function clearLogs() {
+            document.getElementById('log').innerHTML = '<div class="log-entry log-info">📋 Logs cleared</div>';
+        }
+
+        // Auto-connect on load
+        window.onload = () => {
+            log('Page loaded. Click "Connect" to start WebSocket test', 'info');
+            setTimeout(connectWS, 1000);
+        };
+
+        // Cleanup on page unload
+        window.onbeforeunload = () => {
+            if (ws) ws.close();
+        };
+    </script>
+</body>
+</html>
