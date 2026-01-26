@@ -5,6 +5,17 @@ const nextConfig = {
       bodySizeLimit: '2mb',
     },
   },
+  // Production optimizations
+  compress: true,
+  poweredByHeader: false,
+  generateEtags: true,
+  
+  // Image optimization
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 60,
+  },
+  
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback = {
@@ -16,6 +27,7 @@ const nextConfig = {
     }
     return config;
   },
+  
   turbopack: {},
 };
 

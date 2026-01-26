@@ -33,11 +33,14 @@
 html,
 body {
   height: 100%;
-  font-family: var(--font-space-grotesk, 'Space Grotesk'), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter, 'Inter'), system-ui, -apple-system, sans-serif;
   background-color: var(--background);
   color: var(--foreground);
   line-height: 1.6;
-  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono, 'JetBrains Mono'), monospace;
 }
 
 h1, h2, h3, h4, h5, h6 {

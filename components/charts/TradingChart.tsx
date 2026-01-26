@@ -5,8 +5,6 @@ import {
   createChart,
   ColorType,
   CrosshairMode,
-  CandlestickSeries,
-  HistogramSeries,
   type IChartApi,
   type ISeriesApi,
   type CandlestickData,
@@ -81,8 +79,8 @@ export function TradingChart({ symbol, timeframe, klines, onCrosshairMove }: Tra
       },
     });
 
-    // Create candlestick series
-    const candlestickSeries = chart.addSeries(CandlestickSeries, {
+    // Create candlestick series (v4 API)
+    const candlestickSeries = chart.addCandlestickSeries({
       upColor: '#22c55e',
       downColor: '#ef4444',
       borderUpColor: '#22c55e',
@@ -91,8 +89,8 @@ export function TradingChart({ symbol, timeframe, klines, onCrosshairMove }: Tra
       wickDownColor: '#ef4444',
     });
 
-    // Create volume series
-    const volumeSeries = chart.addSeries(HistogramSeries, {
+    // Create volume series (v4 API)
+    const volumeSeries = chart.addHistogramSeries({
       priceFormat: {
         type: 'volume',
       },

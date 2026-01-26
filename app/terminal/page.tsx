@@ -89,7 +89,7 @@ export default function TerminalPage() {
           const result: { time: number; value: number }[] = [];
           let ema = 0;
           const multiplier = 2 / (period + 1);
-          chartData.forEach((c, idx) => {
+          chartData.forEach((c: { time: number; open: number; high: number; low: number; close: number }, idx: number) => {
             if (idx === 0) {
               ema = c.close;
             } else {
@@ -132,14 +132,9 @@ export default function TerminalPage() {
 
     const initChart = async () => {
       try {
-        // Import here to ensure it's available in browser context
-        const { createChart, CandlestickSeries } = await import('lightweight-charts');
+        // Import lightweight-charts v4
+        const { createChart } = await import('lightweight-charts');
         
-        if (!createChart) {
-          console.error('createChart not found in lightweight-charts');
-          return;
-        }
-
         // Create chart
         const chart = createChart(chartContainerRef.current!, {
           layout: {
@@ -165,8 +160,8 @@ export default function TerminalPage() {
 
         chartRef.current = chart;
 
-        // Add candlestick series (v5 API)
-        const series = chart.addSeries(CandlestickSeries, {
+        // Add candlestick series (v4 API)
+        const series = chart.addCandlestickSeries({
           upColor: '#10b981',
           downColor: '#f43f5e',
           borderVisible: false,
@@ -176,7 +171,7 @@ export default function TerminalPage() {
 
         seriesRef.current = series;
 
-        // Overlay indicators
+        // Overlay indicators (v4 API)
         ema20SeriesRef.current = chart.addLineSeries({
           color: '#22c55e',
           lineWidth: 2,

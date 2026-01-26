@@ -1,19 +1,26 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import { Sidebar, Header } from '@/components/layout';
 import Providers from '@/components/Providers';
 import './globals.css';
 
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '600', '700', '900'],
   display: 'swap',
-  variable: '--font-space-grotesk',
+  variable: '--font-inter',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['700'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
 });
 
 export const metadata: Metadata = {
-  title: 'TITANIUM - Trading Terminal',
-  description: 'AI-powered trading platform with natural language strategy building',
+  title: 'Titanium Trading Platform v1.0.8',
+  description: 'AI-powered algorithmic trading platform with natural language strategy building',
 };
 
 export default function RootLayout({
@@ -22,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} dark`}>
-      <body className={`${spaceGrotesk.className} h-screen bg-slate-950 text-slate-200 selection:bg-blue-500/30 overflow-hidden antialiased leading-relaxed tracking-tight`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
+      <body className={`${inter.className} h-screen bg-slate-950 text-slate-200 selection:bg-blue-500/30 overflow-hidden antialiased`}>
         <Providers>
           <div className="flex h-screen bg-slate-950">
             <Sidebar />

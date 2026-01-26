@@ -17,18 +17,14 @@ export function SidebarItem({ icon: Icon, label, href }: SidebarItemProps) {
   return (
     <Link
       href={href}
-      className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border transition-all duration-200 group shadow-sm ${
+      className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
         active
-          ? 'bg-blue-600/10 text-blue-50 border-blue-500/40 shadow-[0_20px_50px_-35px_rgba(59,130,246,0.7)]'
-          : 'border-slate-800/70 bg-slate-900/30 text-slate-400 hover:border-slate-700/70 hover:bg-slate-900/60 hover:text-slate-100'
+          ? 'bg-blue-600/10 text-blue-400 shadow-[0_0_20px_rgba(37,99,235,0.1)] border border-blue-500/20'
+          : 'text-slate-500 hover:bg-slate-800/50 hover:text-slate-300'
       }`}
     >
-      <div className={`w-8 h-8 rounded-lg flex items-center justify-center border text-sm font-black ${
-        active ? 'border-blue-500/40 bg-blue-500/10 text-blue-300' : 'border-slate-800 bg-slate-950/60 text-slate-400 group-hover:text-slate-100'
-      }`}>
-        <Icon size={18} className="shrink-0" />
-      </div>
-      <span className="font-semibold text-sm tracking-tight leading-none">{label}</span>
+      <Icon className="w-5 h-5" />
+      <span className="font-medium text-sm">{label}</span>
     </Link>
   );
 }

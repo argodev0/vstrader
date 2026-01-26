@@ -1,13 +1,17 @@
 {
   "type": "module",
-  "name": "vstrader",
-  "version": "1.0.0",
+  "name": "titanium-trading",
+  "version": "1.0.8",
+  "description": "AI-powered algorithmic trading platform with natural language strategy building",
+  "author": "Titanium Team",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "@google/genai": "^1.38.0",
@@ -15,7 +19,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "decimal.js": "^10.6.0",
-    "lightweight-charts": "^5.1.0",
+    "lightweight-charts": "^4.2.3",
     "lucide-react": "^0.563.0",
     "next": "^16.1.4",
     "react": "^19.2.3",

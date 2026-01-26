@@ -1,0 +1,25 @@
+
+> titanium-trading@1.0.8 build
+> next build
+
+▲ Next.js 16.1.4 (Turbopack)
+- Environments: .env
+- Experiments (use with caution):
+  · serverActions
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.1s
+  Running TypeScript ...
+Failed to compile.
+
+./app/terminal/page.tsx:178:19
+Type error: Property 'addCandlestickSeries' does not exist on type 'IChartApi'.
+
+[0m [90m 176 |[39m               wickDownColor[33m:[39m [32m'#f43f5e'[39m[33m,[39m
+ [90m 177 |[39m             })
+[31m[1m>[22m[39m[90m 178 |[39m           [33m:[39m chart[33m.[39maddCandlestickSeries({
+ [90m     |[39m                   [31m[1m^[22m[39m
+ [90m 179 |[39m               upColor[33m:[39m [32m'#10b981'[39m[33m,[39m
+ [90m 180 |[39m               downColor[33m:[39m [32m'#f43f5e'[39m[33m,[39m
+ [90m 181 |[39m               borderVisible[33m:[39m [36mfalse[39m[33m,[39m[0m
+Next.js build worker exited with code: 1 and signal: null

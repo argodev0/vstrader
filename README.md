@@ -1,6 +1,14 @@
-# VSTrader - AI-Powered Algorithmic Trading Platform
+# Titanium Trading Platform v1.0.8
 
-A comprehensive trading platform with natural language strategy building, real-time market data, backtesting, and automated bot execution.
+> **AI-Powered Algorithmic Trading Platform**  
+> Natural language strategy building • Real-time market data • Automated bot execution
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Version](https://img.shields.io/badge/version-1.0.8-brightgreen.svg)
+![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)
+![React](https://img.shields.io/badge/React-19-61dafb.svg)
+
+---
 
 ## Features
 
@@ -39,12 +47,7 @@ A comprehensive trading platform with natural language strategy building, real-t
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 24.x (LTS)
-- npm or pnpm
-
-### Installation
+### Quick Start
 
 ```bash
 # Clone the repository
@@ -54,8 +57,30 @@ cd vstrader
 # Install dependencies
 npm install
 
-# Copy environment variables
+# Set up environment variables
 cp .env.example .env.local
+# Edit .env.local and add your GEMINI_API_KEY
+
+# Start development server
+npm run dev
+
+# Open http://localhost:3000
+```
+
+### Production Deployment
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for comprehensive deployment instructions.
+
+**Quick Deploy:**
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone)
+
+```bash
+# Build for production
+npm run build
+
+# Start production server
+npm start
 ```
 
 ### Configuration
