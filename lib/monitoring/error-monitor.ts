@@ -95,6 +95,13 @@ class ErrorMonitor {
         
         return response;
       } catch (error) {
+        // Don't log AbortError - these are expected when requests are cancelled
+        // (component unmounts, navigation, user cancels request, etc.)
+        if (error instanceof Error && error.name === 'AbortError') {
+          throw error; // Re-throw without logging
+        }
+
+        // Only log actual network errors
         this.logError({
           type: 'networkError',
           message: error instanceof Error ? error.message : 'Network request failed',
@@ -109,7 +116,34 @@ class ErrorMonitor {
     };
   }
 
+  private shouldIgnoreError(entry: Omit<ErrorLogEntry, 'timestamp'>): boolean {
+    // Ignore empty context errors that don't provide useful information
+    if (entry.type === 'networkError' && (!entry.message || entry.message === '')) {
+      return true;
+    }
+
+    // Ignore common benign network errors
+    const message = entry.message.toLowerCase();
+    const benignErrors = [
+      'the operation was aborted',
+      'aborted',
+      'user aborted',
+      'user cancelled',
+    ];
+
+    if (benignErrors.some((err) => message.includes(err))) {
+      return true;
+    }
+
+    return false;
+  }
+
   private logError(entry: Omit<ErrorLogEntry, 'timestamp'>) {
+    // Skip logging errors we don't care about
+    if (this.shouldIgnoreError(entry)) {
+      return;
+    }
+
     const logEntry: ErrorLogEntry = {
       ...entry,
       timestamp: new Date().toISOString()
@@ -135,7 +169,7 @@ class ErrorMonitor {
     
     if (!isProduction || isCritical) {
       console.error(`[ErrorMonitor] ${entry.type}:`, entry.message);
-      if (entry.context) {
+      if (entry.context && Object.keys(entry.context).length > 0) {
         console.error('  Context:', entry.context);
       }
     }

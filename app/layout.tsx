@@ -25,9 +25,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
       <body className={`${inter.className} h-screen bg-slate-950 text-slate-200 selection:bg-blue-500/30 overflow-hidden antialiased`}>
@@ -41,7 +41,7 @@ export default function RootLayout({
               
               {/* Scrollable Workspace */}
               <main className="flex-1 overflow-y-auto bg-gradient-to-br from-slate-950 via-slate-950 to-blue-900/10 custom-scrollbar">
-              <div className="px-7 sm:px-8 lg:px-14 pt-10 pb-32 max-w-[1600px] mx-auto w-full space-y-10">
+                <div className="p-10 max-w-[1400px] mx-auto pb-32">
                   {children}
                 </div>
               </main>

@@ -122,3 +122,12 @@ a:hover {
   0% { background-color: rgba(239, 68, 68, 0.3); }
   100% { background-color: transparent; }
 }
+
+/* Animation - fadeIn from front.html */
+@keyframes fadeIn { 
+  from { opacity: 0; transform: translateY(10px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}
+.animate-in { 
+  animation: fadeIn 0.5s ease-out forwards; 
+}

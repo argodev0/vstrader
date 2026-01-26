@@ -20,7 +20,7 @@ function VirtualizedListInner<T>({
   keyExtractor,
   overscan = 5,
   className = '',
-}: VirtualizedListProps<T>) {
+}: Readonly<VirtualizedListProps<T>>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
 

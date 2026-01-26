@@ -10,7 +10,7 @@ interface SidebarItemProps {
   href: string;
 }
 
-export function SidebarItem({ icon: Icon, label, href }: SidebarItemProps) {
+export function SidebarItem({ icon: Icon, label, href }: Readonly<SidebarItemProps>) {
   const pathname = usePathname();
   const active = pathname === href || (href !== '/' && pathname.startsWith(href));
 

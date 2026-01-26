@@ -20,7 +20,7 @@ interface TradingChartProps {
   onCrosshairMove?: (price: number | null, time: number | null) => void;
 }
 
-export function TradingChart({ symbol, timeframe, klines, onCrosshairMove }: TradingChartProps) {
+export function TradingChart({ symbol, timeframe, klines, onCrosshairMove }: Readonly<TradingChartProps>) {
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const candlestickSeriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);

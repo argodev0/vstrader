@@ -7,7 +7,7 @@ interface ProvidersProps {
   children: ReactNode;
 }
 
-export default function Providers({ children }: ProvidersProps) {
+export default function Providers({ children }: Readonly<ProvidersProps>) {
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {

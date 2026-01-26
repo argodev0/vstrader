@@ -134,7 +134,7 @@ export async function POST(request: NextRequest) {
     
     try {
       const strategy = JSON.parse(jsonStr);
-      return NextResponse.json({ strategy });
+      return NextResponse.json({ strategy, raw: text });
     } catch (parseError) {
       console.error('Failed to parse Gemini response:', parseError);
       return NextResponse.json(

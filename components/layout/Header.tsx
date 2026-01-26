@@ -1,24 +1,24 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Wallet, Activity } from 'lucide-react';
+import { Wallet } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useAccountStore } from '@/lib/stores/account';
 
 const pageTitles: Record<string, string> = {
-  '/dashboard': 'Dashboard',
-  '/strategy': 'AI Strategy Forge',
+  '/dashboard': 'Dashboard Space',
+  '/strategy': 'Strategy Forge',
   '/terminal': 'Market Terminal',
   '/bots': 'Bot Command',
-  '/analysis': 'AI Market Analysis',
+  '/analysis': 'AI Analysis',
   '/history': 'Trade Ledger',
-  '/settings': 'Accounts Management',
+  '/settings': 'Account Settings',
   '/futures': 'Futures Trading',
 };
 
 export function Header() {
   const pathname = usePathname();
-  const title = pageTitles[pathname] || 'Dashboard';
+  const title = pageTitles[pathname] || 'Dashboard Space';
   const { totalNetWorth, fetchBalances, isLoading } = useAccountStore();
   const [mounted, setMounted] = useState(false);
 
@@ -36,7 +36,7 @@ export function Header() {
 
   return (
     <header className="h-20 border-b border-slate-800 flex items-center justify-between px-10 bg-slate-950/60 backdrop-blur-xl z-20">
-      <div className="text-sm font-bold text-slate-200 capitalize tracking-wide">{title} Space</div>
+      <div className="text-sm font-bold text-slate-200 capitalize tracking-wide">{title}</div>
       <div className="flex items-center space-x-6">
         {/* Latency Indicator */}
         <div className="hidden lg:flex items-center space-x-6 mr-6 border-r border-slate-800 pr-6">

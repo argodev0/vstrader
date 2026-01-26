@@ -5,6 +5,9 @@ services:
     restart: always
     environment:
       - NODE_ENV=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    env_file:
+      - .env.production
     ports:
       - '3000:3000'
     labels:

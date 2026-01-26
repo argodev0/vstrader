@@ -4,23 +4,23 @@ import { ReactNode } from 'react';
 
 interface CardProps {
   children: ReactNode;
-  title?: string;
+  title?: string | ReactNode;
+  subtitle?: string;
   action?: ReactNode;
+  hover?: boolean;
   className?: string;
 }
 
-export function Card({ children, title, action, className = '' }: CardProps) {
+export function Card({ children, title, subtitle, action, hover = false, className = '' }: Readonly<CardProps>) {
   return (
-    <div className={`rounded-2xl border bg-slate-900/40 border-slate-800/80 p-7 lg:p-8 backdrop-blur-md hover:border-slate-700/50 transition-colors flex flex-col gap-5 ${className}`}>
+    <div className={`rounded-2xl border border-slate-800 p-5 bg-slate-900/50 backdrop-blur-md ${className}`}>
       {(title || action) && (
-        <div className="flex justify-between items-center gap-3 mb-2 px-1">
-          {title && <h3 className="text-sm font-bold text-slate-200 uppercase tracking-[0.15em]">{title}</h3>}
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="font-semibold text-slate-200">{title}</h3>
           {action}
         </div>
       )}
-      <div className="flex flex-col gap-4">
-        {children}
-      </div>
+      {children}
     </div>
   );
 }

@@ -44,6 +44,11 @@ export interface Strategy {
   updatedAt: number;
   isActive: boolean;
   backtest?: BacktestResult;
+  generatedCode?: {
+    prompt: string;
+    strategyJson: string;
+    geminiResponse?: string;
+  };
 }
 
 export interface BacktestResult {

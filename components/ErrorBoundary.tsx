@@ -97,8 +97,8 @@ export default ErrorBoundary;
 export function withErrorBoundary<P extends object>(
   WrappedComponent: React.ComponentType<P>,
   fallback?: ReactNode
-): React.FC<P> {
-  return function WithErrorBoundary(props: P) {
+) {
+  return function WithErrorBoundary(props: P): ReactNode {
     return (
       <ErrorBoundary fallback={fallback}>
         <WrappedComponent {...props} />

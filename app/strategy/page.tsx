@@ -60,10 +60,12 @@ export default function StrategyPage() {
   // Editable strategy selection & state
   const [selectedStrategyIdForEdit, setSelectedStrategyIdForEdit] = useState<string>('');
   const [editableStrategy, setEditableStrategy] = useState<Strategy | null>(null);
+  const [selectedStrategyForView, setSelectedStrategyForView] = useState<string | null>(null);
 
   const selectedStrategy = strategies.find(s => s.id === activeStrategyId);
+  const viewStrategy = strategies.find(s => s.id === selectedStrategyForView);
 
-  // Fetch top pairs on mount
+  // Fetch top pairs on mount and add demo strategy if none exist
   useEffect(() => {
     const fetchTopPairs = async () => {
       try {
@@ -77,6 +79,112 @@ export default function StrategyPage() {
       }
     };
     fetchTopPairs();
+
+    // Add demo RSI strategy if no strategies exist
+    if (strategies.length === 0) {
+      const demoStrategyData = {
+        name: "Demo RSI Mean Reversion Strategy",
+        description: "Buy when RSI indicates oversold conditions (< 30) and sell when overbought (> 70). Classic mean reversion approach with risk management.",
+        symbol: "BTCUSDT",
+        timeframe: "15m" as const,
+        rules: [
+          {
+            id: "rule_1_buy_oversold",
+            name: "Buy on RSI Oversold",
+            action: "buy" as const,
+            conditions: [
+              {
+                indicator: "RSI" as const,
+                period: 14,
+                comparison: "<" as const,
+                value: 30
+              }
+            ],
+            conditionLogic: "AND" as const,
+            orderType: "market" as const,
+            sizeType: "percent_balance" as const,
+            size: 10,
+            limitOffsetPercent: 0,
+            stopLoss: 2,
+            takeProfit: 5
+          },
+          {
+            id: "rule_2_sell_overbought",
+            name: "Sell on RSI Overbought",
+            action: "close_long" as const,
+            conditions: [
+              {
+                indicator: "RSI" as const,
+                period: 14,
+                comparison: ">" as const,
+                value: 70
+              }
+            ],
+            conditionLogic: "AND" as const,
+            orderType: "market" as const,
+            sizeType: "percent_balance" as const,
+            size: 100,
+            limitOffsetPercent: 0,
+            stopLoss: 0,
+            takeProfit: 0
+          }
+        ],
+        isActive: false,
+        generatedCode: {
+          prompt: "Create a mean reversion strategy using RSI. Buy when RSI drops below 30 (oversold), sell when RSI goes above 70 (overbought). Use 15-minute timeframe on BTCUSDT with 10% position size and 2% stop loss.",
+          strategyJson: JSON.stringify({
+            name: "Demo RSI Mean Reversion Strategy",
+            description: "Buy when RSI indicates oversold conditions (< 30) and sell when overbought (> 70). Classic mean reversion approach with risk management.",
+            rules: [
+              {
+                id: "rule_1_buy_oversold",
+                name: "Buy on RSI Oversold",
+                action: "buy",
+                conditions: [
+                  {
+                    indicator: "RSI",
+                    period: 14,
+                    comparison: "<",
+                    value: 30
+                  }
+                ],
+                conditionLogic: "AND",
+                orderType: "market",
+                sizeType: "percent_balance",
+                size: 10,
+                limitOffsetPercent: 0,
+                stopLoss: 2,
+                takeProfit: 5
+              },
+              {
+                id: "rule_2_sell_overbought",
+                name: "Sell on RSI Overbought",
+                action: "close_long",
+                conditions: [
+                  {
+                    indicator: "RSI",
+                    period: 14,
+                    comparison: ">",
+                    value: 70
+                  }
+                ],
+                conditionLogic: "AND",
+                orderType: "market",
+                sizeType: "percent_balance",
+                size: 100,
+                limitOffsetPercent: 0,
+                stopLoss: 0,
+                takeProfit: 0
+              }
+            ]
+          }, null, 2)
+        }
+      };
+      
+      const demoId = addStrategy(demoStrategyData);
+      setSelectedStrategyForView(demoId);
+      addLog('📘 Demo RSI strategy loaded for your reference', 'text-blue-500');
+    }
   }, []);
 
   // Load editable strategy when selected
@@ -197,9 +305,15 @@ export default function StrategyPage() {
           id: r.id || `rule_${idx + 1}`,
         })),
         isActive: false,
+        generatedCode: {
+          prompt: prompt,
+          strategyJson: JSON.stringify(strategyData, null, 2),
+          geminiResponse: parseData.raw || undefined,
+        },
       });
       
       setActiveStrategy(id);
+      setSelectedStrategyForView(id);
       
       // Fetch klines and run backtest
       addLog(`Fetching historical data for ${symbol}...`, 'text-blue-500');
@@ -509,16 +623,35 @@ export default function StrategyPage() {
               <div 
                 key={strategy.id}
                 className={`p-4 rounded-xl border transition-all cursor-pointer ${
-                  strategy.id === activeStrategyId 
+                  selectedStrategyForView === strategy.id
+                    ? 'bg-purple-600/10 border-purple-500/30 ring-2 ring-purple-500/20' 
+                    : strategy.id === activeStrategyId 
                     ? 'bg-blue-600/10 border-blue-500/30' 
                     : 'bg-slate-800/30 border-slate-800 hover:border-slate-700'
                 }`}
-                onClick={() => setActiveStrategy(strategy.id)}
+                onClick={() => {
+                  console.log('Strategy clicked:', strategy.name, strategy.id);
+                  setSelectedStrategyForView(strategy.id);
+                  setActiveStrategy(strategy.id);
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    setSelectedStrategyForView(strategy.id);
+                    setActiveStrategy(strategy.id);
+                  }
+                }}
               >
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="font-bold text-sm">{strategy.name}</div>
                     <div className="text-[10px] text-slate-500">{strategy.symbol} • {strategy.timeframe}</div>
+                    {selectedStrategyForView === strategy.id && (
+                      <div className="text-[9px] text-purple-400 mt-1 font-bold uppercase tracking-wider">
+                        ● Selected - View code below
+                      </div>
+                    )}
                   </div>
                   <div className="flex items-center gap-2">
                     {strategy.isActive && (
@@ -534,7 +667,13 @@ export default function StrategyPage() {
                       </span>
                     )}
                     <button
-                      onClick={(e) => { e.stopPropagation(); deleteStrategy(strategy.id); }}
+                      onClick={(e) => { 
+                        e.stopPropagation(); 
+                        deleteStrategy(strategy.id);
+                        if (selectedStrategyForView === strategy.id) {
+                          setSelectedStrategyForView(null);
+                        }
+                      }}
                       className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
                     >
                       <Trash2 size={14} />
@@ -546,6 +685,119 @@ export default function StrategyPage() {
           </div>
         </Card>
       )}
+
+      {/* Generated Code Display */}
+      {viewStrategy && (
+        <Card 
+          title={
+            <div className="flex items-center gap-2">
+              <Sparkles size={16} className="text-purple-400" />
+              <span>Strategy Details - {viewStrategy.name}</span>
+            </div>
+          }
+        >
+          <div className="space-y-4">
+            {/* Original Prompt (if available) */}
+            {viewStrategy.generatedCode?.prompt && (
+              <div>
+                <label className="block text-[10px] text-slate-500 uppercase tracking-wider mb-2 font-bold">
+                  Original AI Prompt
+                </label>
+                <div className="bg-slate-950/50 border border-slate-800 rounded-xl p-4 text-sm text-slate-300">
+                  {viewStrategy.generatedCode.prompt}
+                </div>
+              </div>
+            )}
+
+            {/* Strategy Description */}
+            {viewStrategy.description && (
+              <div>
+                <label className="block text-[10px] text-slate-500 uppercase tracking-wider mb-2 font-bold">
+                  Description
+                </label>
+                <div className="bg-slate-950/50 border border-slate-800 rounded-xl p-4 text-sm text-slate-300">
+                  {viewStrategy.description}
+                </div>
+              </div>
+            )}
+
+            {/* Generated Strategy JSON */}
+            <div>
+              <label className="block text-[10px] text-slate-500 uppercase tracking-wider mb-2 font-bold">
+                {viewStrategy.generatedCode ? 'Generated Strategy JSON (Gemini API)' : 'Strategy Configuration'}
+              </label>
+              <div className="bg-slate-950/50 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+                <pre className="text-xs font-mono text-slate-300 whitespace-pre">
+                  <code>{viewStrategy.generatedCode?.strategyJson || JSON.stringify({
+                    name: viewStrategy.name,
+                    description: viewStrategy.description,
+                    symbol: viewStrategy.symbol,
+                    timeframe: viewStrategy.timeframe,
+                    rules: viewStrategy.rules
+                  }, null, 2)}</code>
+                </pre>
+              </div>
+              {!viewStrategy.generatedCode && (
+                <div className="mt-2 text-xs text-slate-500 italic">
+                  💡 This strategy was created before code tracking. Showing current configuration.
+                </div>
+              )}
+            </div>
+
+            {/* Strategy Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="bg-slate-950/30 border border-slate-800 rounded-xl p-3 text-center">
+                <div className="text-[10px] text-slate-500 uppercase mb-1">Rules</div>
+                <div className="text-lg font-bold text-blue-400">{viewStrategy.rules.length}</div>
+              </div>
+              <div className="bg-slate-950/30 border border-slate-800 rounded-xl p-3 text-center">
+                <div className="text-[10px] text-slate-500 uppercase mb-1">Symbol</div>
+                <div className="text-lg font-bold text-purple-400">{viewStrategy.symbol}</div>
+              </div>
+              <div className="bg-slate-950/30 border border-slate-800 rounded-xl p-3 text-center">
+                <div className="text-[10px] text-slate-500 uppercase mb-1">Timeframe</div>
+                <div className="text-lg font-bold text-emerald-400">{viewStrategy.timeframe}</div>
+              </div>
+              <div className="bg-slate-950/30 border border-slate-800 rounded-xl p-3 text-center">
+                <div className="text-[10px] text-slate-500 uppercase mb-1">Created</div>
+                <div className="text-lg font-bold text-slate-300">
+                  {new Date(viewStrategy.createdAt).toLocaleDateString()}
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3">
+              <button
+                onClick={() => {
+                  const jsonToCopy = viewStrategy.generatedCode?.strategyJson || JSON.stringify({
+                    name: viewStrategy.name,
+                    description: viewStrategy.description,
+                    symbol: viewStrategy.symbol,
+                    timeframe: viewStrategy.timeframe,
+                    rules: viewStrategy.rules
+                  }, null, 2);
+                  navigator.clipboard.writeText(jsonToCopy);
+                  setSuccess('Strategy JSON copied to clipboard!');
+                  setTimeout(() => setSuccess(null), 3000);
+                }}
+                className="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2"
+              >
+                <Cpu size={16} />
+                Copy JSON
+              </button>
+              <button
+                onClick={() => setSelectedStrategyIdForEdit(viewStrategy.id)}
+                className="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2"
+              >
+                <Zap size={16} />
+                Edit Strategy
+              </button>
+            </div>
+          </div>
+        </Card>
+      )}
+      
       
       {/* System Logs */}
       <Card title="System Logs">

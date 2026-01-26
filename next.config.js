@@ -1,10 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    serverActions: {
-      bodySizeLimit: '2mb',
-    },
-  },
   // Production optimizations
   compress: true,
   poweredByHeader: false,
@@ -15,6 +10,9 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60,
   },
+  
+  // Empty turbopack config to silence warning
+  turbopack: {},
   
   webpack: (config, { isServer }) => {
     if (!isServer) {
@@ -27,8 +25,6 @@ const nextConfig = {
     }
     return config;
   },
-  
-  turbopack: {},
 };
 
 export default nextConfig;
